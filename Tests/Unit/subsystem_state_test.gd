@@ -1,7 +1,5 @@
+## This test suite checks that saved states don't share data with the subsystems.
 extends GdUnitTestSuite
-
-## get_full_state() must return a snapshot: clearing or changing the live
-## subsystems afterwards must not change a state that was already taken.
 
 func after_test() -> void:
 	Dialogic.Portraits.portraits.clear()

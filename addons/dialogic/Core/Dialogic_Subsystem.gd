@@ -99,9 +99,7 @@ func unpack_state(info:Dictionary) -> void:
 	set_meta("extra_state", leftovers)
 
 
-## Dictionaries and arrays are shared by reference. Copy them so a saved state
-## and the live subsystem never share one, or clearing the subsystem
-## (as [method DialogicGameHandler.load_full_state] does) empties the state too.
+## Deep-copies dictionaries and arrays so a state never shares them with the subsystem.
 func _copy_state_value(value: Variant) -> Variant:
 	if value is Dictionary or value is Array:
 		return value.duplicate(true)
